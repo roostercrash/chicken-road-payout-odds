@@ -1,0 +1,17 @@
+{
+  "title": "Chicken Road Payout Tables and Odds Model",
+  "subtitle": "Per-step multipliers, survival odds and return at 98/97/92% RTP",
+  "id": "KAGGLE_USERNAME/chicken-road-payout-tables-and-odds",
+  "licenses": [{ "name": "CC-BY-4.0" }],
+  "keywords": ["games", "probability", "gambling", "tabular"],
+  "resources": [
+    {
+      "path": "chicken-road-odds-tables.csv",
+      "description": "243 rows: level, RTP table, step, multiplier, chance to reach (%), crash chance on the step (%), average return if you cash out there (%)."
+    },
+    {
+      "path": "payout-tables.json",
+      "description": "Raw multipliers read from InOut Games' official demo client on 2026-10-26, with lanes and hidden cars per level."
+    }
+  ]
+}

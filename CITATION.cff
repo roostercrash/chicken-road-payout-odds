@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below."
+type: dataset
+title: "Chicken Road payout tables and odds model"
+authors:
+  - name: "RoosterCrash"
+    website: "https://roostercrash.com/"
+version: "2026-10-26"
+date-released: "2026-12-07"
+license: CC-BY-4.0
+url: "https://roostercrash.com/en/methodology/"
+abstract: "Per-step multipliers, survival odds and average return for Chicken Road (InOut Games) at four difficulty levels and three RTP settings (98%, 97%, 92%), with a reproducible 25-lane odds model."
+keywords:
+  - probability
+  - house edge
+  - RTP
+  - crash games
