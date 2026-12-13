@@ -2,8 +2,17 @@
   "title": "Chicken Road Payout Tables and Odds Model",
   "subtitle": "Per-step multipliers, survival odds and return at 98/97/92% RTP",
   "id": "KAGGLE_USERNAME/chicken-road-payout-tables-and-odds",
-  "licenses": [{ "name": "CC-BY-4.0" }],
-  "keywords": ["games", "probability", "gambling", "tabular"],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0"
+    }
+  ],
+  "keywords": [
+    "games",
+    "probability",
+    "gambling",
+    "tabular"
+  ],
   "resources": [
     {
       "path": "chicken-road-odds-tables.csv",
@@ -12,6 +21,14 @@
     {
       "path": "payout-tables.json",
       "description": "Raw multipliers read from InOut Games' official demo client on 2026-10-26, with lanes and hidden cars per level."
+    },
+    {
+      "path": "chicken-road-2-odds-tables.csv",
+      "description": "285 rows, Chicken Road 2.0 family (2.0, Race, 2.0 Bonus, Vegas, Gold, Chicken vs Zombies): level, RTP table, step, multiplier, lanes, hazards (inferred), chance to reach (%), loss chance on the step (%), return if you cash out there (%)."
+    },
+    {
+      "path": "chicken-road-2-payout-tables.json",
+      "description": "Raw Chicken Road 2.0 family multipliers read from the official demo clients on 2026-12-13, with the inferred lanes and hazards per level."
     }
   ]
 }

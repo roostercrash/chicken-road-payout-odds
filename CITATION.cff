@@ -5,11 +5,11 @@ title: "Chicken Road payout tables and odds model"
 authors:
   - name: "RoosterCrash"
     website: "https://roostercrash.com/"
-version: "2026-10-26"
+version: "2026-12-13"
 date-released: "2026-12-07"
 license: CC-BY-4.0
 url: "https://roostercrash.com/en/methodology/"
-abstract: "Per-step multipliers, survival odds and average return for Chicken Road (InOut Games) at four difficulty levels and three RTP settings (98%, 97%, 92%), with a reproducible 25-lane odds model."
+abstract: "Per-step multipliers, survival odds and average return for Chicken Road (InOut Games) at four difficulty levels and three RTP settings (98%, 97%, 92%), with a reproducible 25-lane odds model. Version 2 adds the Chicken Road 2.0 family table (Chicken Road 2.0, Race, 2.0 Bonus, Vegas, Gold, Chicken vs Zombies) at 95.5%, 97% and 98% with an inferred lane model."
 keywords:
   - probability
   - house edge

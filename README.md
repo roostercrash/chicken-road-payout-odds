@@ -17,11 +17,15 @@ tags:
 configs:
 - config_name: default
   data_files: data/chicken-road-odds-tables.csv
+- config_name: chicken-road-2-family
+  data_files: data/chicken-road-2-odds-tables.csv
 ---
 
 # Chicken Road payout tables and odds model
 
 Per-step multipliers, survival odds and average return for **Chicken Road** by InOut Games, at every difficulty level and all three RTP settings found in the official game client (98%, 97%, 92%). 243 rows, one per step.
+
+**New in version 2 (2026-12-13):** the **Chicken Road 2.0 family** table. The official demos of Chicken Road 2.0, Chicken Road Race, Chicken Road 2.0 Bonus, Chicken Road Vegas, Chicken Road Gold and Chicken vs Zombies all contain the same payout tables (95.5%, 97%, 98%). 285 rows in `data/chicken-road-2-odds-tables.csv`. Chicken Road Bonus uses the original Chicken Road tables.
 
 Maintained by [RoosterCrash](https://roostercrash.com/en/methodology/), an independent site about crash-game maths. Not affiliated with InOut Games.
 
@@ -39,13 +43,29 @@ Maintained by [RoosterCrash](https://roostercrash.com/en/methodology/), an indep
 | Hard | 5 | 20 | 41,321.43x | 0.00188% | 77.8% |
 | Hardcore | 10 | 15 | 2,542,251.93x | 0.0000306% | 77.8% |
 
+## Chicken Road 2.0 family (version 2)
+
+- **Six games, one table.** The demo clients of the six games listed above hold byte-identical tables; the demos run the 95.5% setting.
+- **More steps than the original:** Easy 30, Medium 25, Hard 22, Hardcore 18. Top multipliers at 95.5%: 23.24x, 2,457x, 62,162.09x and 3,608,855.25x.
+- **Inferred odds model:** Easy hides 1 hazard among 31 lanes, Medium 3 among 28, Hard 5 among 27, Hardcore 9 among 27. With it, every step returns the RTP setting (within rounding) except the last five of each level, which drop by exactly 1 point per step at 98% and 97% and 3 points per step at 95.5%. The last step returns 93% (98% table) and 75-77% (95.5% table).
+- **InOut does not publish these odds.** The lane counts are our inference: they are the only counts that fit, and the regular drop over the last five steps suggests this is how the table was built, but treat them as a model.
+
+| Level | Lanes / hazards (inferred) | Steps | Last-step multiplier (95.5%) | Chance to reach it | Return there (95.5%) |
+|---|---|---|---|---|---|
+| Easy | 31 / 1 | 30 | 23.24x | 1 in 31 | 75.0% |
+| Medium | 28 / 3 | 25 | 2,457x | 1 in 3,276 | 75.0% |
+| Hard | 27 / 5 | 22 | 62,162.09x | 1 in 80,730 | 77.0% |
+| Hardcore | 27 / 9 | 18 | 3,608,855.25x | 1 in 4,686,825 | 77.0% |
+
 ## Files
 
 | File | Contents |
 |---|---|
 | `data/chicken-road-odds-tables.csv` | 243 rows, the main table (columns below) |
 | `data/payout-tables.json` | The raw multipliers as read from the game client, plus lanes and hidden cars per level |
-| `build.py` | Rebuilds the CSV from the JSON with the odds model (Python 3.8+, standard library only). `python build.py --check` confirms the CSV matches |
+| `data/chicken-road-2-odds-tables.csv` | 285 rows, Chicken Road 2.0 family. Same columns plus `lanes` and `hazards`; `crash_chance_on_step_pct` is named `loss_chance_on_step_pct` |
+| `data/chicken-road-2-payout-tables.json` | Raw Chicken Road 2.0 family multipliers (read 2026-12-13), games, and the inferred lanes and hazards |
+| `build.py` | Rebuilds both CSVs from the JSON files with the odds models (Python 3.8+, standard library only). `python build.py --check` confirms they match |
 
 ### Columns
 
@@ -70,12 +90,13 @@ Maintained by [RoosterCrash](https://roostercrash.com/en/methodology/), an indep
 - **InOut Games does not publish the per-step odds.** The model is inferred from the 92% table. For the 98% and 97% tables we assume the same odds, because they have the same lanes and number of steps. If those tables use different odds, their return figures change.
 - Some early steps of the 98% table return slightly more than 98% under this model (for example Easy step 1: 98.9%). That is consistent with the table being an average over the run, but it is also a reason to treat the 98% and 97% return columns as model estimates, not official figures.
 - Casinos can choose the RTP setting and can cap the maximum win, so the game where you play may differ. Check the game's info screen.
-- This describes **Chicken Road (original, 2024)** only. Chicken Road 2.0, Chicken Road Race and other InOut titles have different listed RTPs and tables.
+- The main table describes **Chicken Road (original, 2024)**; the version 2 file covers the Chicken Road 2.0 family. Other InOut titles (Chicken Royal, Chicken Banana, Chicken Shoot, Chicken Coin) had no payout table in their demo code and are not covered.
 - These are long-run averages. They do not predict any single round, and no strategy changes them.
 
 ## Interactive versions
 
-- [Chicken Road odds calculator](https://roostercrash.com/en/chicken-road-calculator/): the same tables, per level and RTP setting
+- [Chicken Road odds calculator](https://roostercrash.com/en/chicken-road-calculator/): the same tables, per level and RTP setting, for both families
+- [Chicken Road 2.0 payout table and odds](https://roostercrash.com/en/chicken-road-2/)
 - [Methodology](https://roostercrash.com/en/methodology/): how the tables were read and checked
 - [RTP, house edge and probability explained](https://roostercrash.com/en/chicken-road-rtp/)
 
