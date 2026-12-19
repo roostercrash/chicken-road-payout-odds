@@ -47,8 +47,8 @@ Maintained by [RoosterCrash](https://roostercrash.com/en/methodology/), an indep
 
 - **Six games, one table.** The demo clients of the six games listed above hold byte-identical tables; the demos run the 95.5% setting.
 - **More steps than the original:** Easy 30, Medium 25, Hard 22, Hardcore 18. Top multipliers at 95.5%: 23.24x, 2,457x, 62,162.09x and 3,608,855.25x.
-- **Inferred odds model:** Easy hides 1 hazard among 31 lanes, Medium 3 among 28, Hard 5 among 27, Hardcore 9 among 27. With it, every step returns the RTP setting (within rounding) except the last five of each level, which drop by exactly 1 point per step at 98% and 97% and 3 points per step at 95.5%. The last step returns 93% (98% table) and 75-77% (95.5% table).
-- **InOut does not publish these odds.** The lane counts are our inference: they are the only counts that fit, and the regular drop over the last five steps suggests this is how the table was built, but treat them as a model.
+- **Inferred odds model:** Easy hides 1 hazard among 31 lanes, Medium 3 among 28, Hard 5 among 27, Hardcore 9 among 27. With it, every step returns about the RTP setting until near the end of each level. At 98% and 97% the last five steps drop by exactly 1 point per step. At 95.5% the return drops about 3 points per step over the last five steps on Hard and Hardcore, six on Medium and seven on Easy (and the first Easy steps run up to 2 points above 95.5%, because the multipliers start at 1.01x). The last step returns 93% (98% table) and 75-77% (95.5% table).
+- **InOut does not publish these odds.** The lane counts are our inference: they are the only counts that fit, and the regular drop over the last steps suggests this is how the table was built, but treat them as a model.
 
 | Level | Lanes / hazards (inferred) | Steps | Last-step multiplier (95.5%) | Chance to reach it | Return there (95.5%) |
 |---|---|---|---|---|---|
