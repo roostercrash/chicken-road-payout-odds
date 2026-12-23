@@ -27,7 +27,20 @@ Per-step multipliers, survival odds and average return for **Chicken Road** by I
 
 **New in version 2 (2026-12-13):** the **Chicken Road 2.0 family** table. The official demos of Chicken Road 2.0, Chicken Road Race, Chicken Road 2.0 Bonus, Chicken Road Vegas, Chicken Road Gold and Chicken vs Zombies all contain the same payout tables (95.5%, 97%, 98%). 285 rows in `data/chicken-road-2-odds-tables.csv`. Chicken Road Bonus uses the original Chicken Road tables.
 
-Maintained by [RoosterCrash](https://roostercrash.com/en/methodology/), an independent site about crash-game maths. Not affiliated with InOut Games.
+Maintained by [RoosterCrash](https://roostercrash.com/en/methodology/), a site about crash-game maths. Not affiliated with InOut Games. Some pages of the site carry casino affiliate links.
+
+## Chance to win at least 2x, 5x or 10x
+
+The first step that pays at least that much, and the chance to get there (98% table):
+
+| You want at least | Easy | Medium | Hard | Hardcore |
+|---|---|---|---|---|
+| 2x | 48.0% (step 13, 2.04x) | 42.1% (step 6, 2.33x) | 38.3% (step 4, 2.56x) | 35.0% (step 2, 2.80x) |
+| 5x | 16.0% (step 21, 6.13x) | 15.8% (step 11, 6.20x) | 16.1% (step 7, 5.49x) | 10.8% (step 4, 9.08x) |
+| 10x | 4.0% (step 24, 19.44x) | 7.2% (step 14, 11.74x) | 8.2% (step 9, 10.56x) | 5.7% (step 5, 15.21x) |
+| 100x | not possible | 0.43% (step 20, 182.51x) | 0.47% (step 15, 172.42x) | 0.59% (step 8, 140.24x) |
+
+Easy gives the best chance to double: about 48 in 100 tries get to 2.04x.
 
 ## Key findings
 
@@ -83,7 +96,7 @@ Maintained by [RoosterCrash](https://roostercrash.com/en/methodology/), an indep
 
 1. **Multipliers** were read on 2026-10-26 from InOut Games' official Chicken Road demo client (opened from inout.games > Demo Play). The client contains payout tables for three RTP settings; the demo itself runs at 98%.
 2. **Odds model:** each level hides *k* cars among 25 lanes (Easy 1, Medium 3, Hard 5, Hardcore 10). The chance of getting past the first *n* lanes is `C(25 - n, k) / C(25, k)`; the chance of being hit on step *n* is `k / (25 - n + 1)`.
-3. **Check:** this model reproduces every step of the official 92% table (multiplier = 0.92 / chance to reach, within rounding).
+3. **Check:** this model reproduces every step of the official 92% table (multiplier = 0.92 / chance to reach, rounded down to two decimals: 81 of 81 match).
 
 ## Limitations
 
@@ -95,10 +108,12 @@ Maintained by [RoosterCrash](https://roostercrash.com/en/methodology/), an indep
 
 ## Interactive versions
 
+- [Goal calculator and strategy tester](https://roostercrash.com/en/crash-simulator/): chance to reach a balance goal in crash games
 - [Chicken Road odds calculator](https://roostercrash.com/en/chicken-road-calculator/): the same tables, per level and RTP setting, for both families
 - [Chicken Road 2.0 payout table and odds](https://roostercrash.com/en/chicken-road-2/)
 - [Methodology](https://roostercrash.com/en/methodology/): how the tables were read and checked
 - [RTP, house edge and probability explained](https://roostercrash.com/en/chicken-road-rtp/)
+- [Crash goal calculator](https://github.com/roostercrash/crash-goal-calculator) (Python): the exact chance to grow a balance to a goal in crash games
 
 ## License and citation
 
